@@ -37,6 +37,16 @@ class HandoffTests(unittest.TestCase):
         self.assertNotIn("answered", result["total"])
         self.assertNotIn("answered", result["questions"][0])
 
+    def test_a_line_left_out_whose_names_are_all_in_the_note_is_wrong(self):
+        import re
+
+        def names(line):
+            return re.findall(r"[A-Za-z_]+[._=][A-Za-z0-9_.]+|\\d{3,}", line)
+        note = "The vault listens on listen_port = 7443 (vault.cfg)."
+        left = ["listen_port = 7443 in vault.cfg", "max_upload = 50 in vault.cfg", "no names here"]
+        self.assertEqual(handoff.left_out_check(left, note, names), {"listed": 3, "wrong": 1})
+        self.assertEqual(handoff.left_out_check([], note, names), {"listed": 0, "wrong": 0})
+
     def test_the_command_needs_a_model_and_an_app(self):
         with redirect_stderr(io.StringIO()) as err:
             self.assertEqual(main(["handoff", "--opt", "app=nowhere"]), 2)

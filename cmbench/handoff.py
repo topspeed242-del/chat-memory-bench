@@ -53,6 +53,15 @@ def score(questions: list[dict], note: str, lookup, ask=None) -> dict:
     return {"questions": rows, "total": total}
 
 
+def left_out_check(left: list[str], note: str, names) -> dict:
+    """Ollama Chat 42 lists the lines its note left out (each names something the note does not have). A listed
+    line whose names are all in the note after all is listed wrongly: there must be none (spec 042, SC-1).
+    names(line) -> the names in a line, as the app finds them."""
+    low = note.lower()
+    wrong = [x for x in left if names(x) and all(n.lower() in low for n in names(x))]
+    return {"listed": len(left), "wrong": len(wrong)}
+
+
 class App:
     """The parts of an Ollama Chat checkout the test uses, with its data in `workdir`."""
 
@@ -72,6 +81,8 @@ class App:
             raise ValueError(f"Ollama Chat {self.version} has no Continue in a new chat (it came in version 41)")
         agent_tools._data_dir = os.path.join(workdir, f"v{self.version}")  # never the app's own data folder
         os.makedirs(agent_tools._data_dir, exist_ok=True)
+        if hasattr(server, "STORE"):  # version 42 keeps ready notes with the saved chats: in the work folder too
+            server.configure(8799, agent_tools._data_dir)
         self.server, self.cm = server, chat_memory
         self.chats: dict[str, dict] = {}
         chat_memory.configure(self.chats.get)
@@ -140,6 +151,8 @@ def run(size: str, options: dict, root: str) -> str:
         "whole": whole,
         "chat_sha256": sha256(chat), "note": handoff["text"], "note_chars": len(handoff["text"]),
         "carry_on": made["carry_on"], "note_seconds": note_seconds, "answer_seconds": round(time.time() - began, 1),
+        "left_out": (left_out_check(handoff.get("left_out") or [], handoff["text"], app.cm.names)
+                     if hasattr(app.cm, "names") else None),
         "when": datetime.datetime.now().strftime("%Y-%m-%d %H:%M")})
     folder = os.path.join(root, "results", "handoff")
     os.makedirs(folder, exist_ok=True)
@@ -157,4 +170,6 @@ def summary_line(result: dict) -> str:
             f"in the lookup {t['in_lookup']}/{t['of']}, either {t['either']}/{t['of']}")
     if "answered" in t:
         line += f", answered right {t['answered']}/{t['of']}"
+    if result.get("left_out"):
+        line += f", left out {result['left_out']['listed']} (wrongly {result['left_out']['wrong']})"
     return line + f" (note {result['note_chars']} characters)"
