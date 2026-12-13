@@ -50,6 +50,22 @@ Plain retrieval finds most answers in the small chat and few once other work wit
 The full table, per kind of question and with the machine, is in [RESULTS.md](RESULTS.md). Every result file,
 misses included, is in `results/1.0/`.
 
+## The handoff test (Ollama Chat 41)
+
+Ollama Chat 41 can continue a long chat in a new one: a model on this PC writes a handoff note, and the new chat's
+memory still looks in the old chat. `python -m cmbench handoff --opt app=<checkout> --opt model=<name>` gives the
+app the small chat, has the app's own code write the note, and asks the 24 questions the chat can answer in the
+new chat. Each is checked in the note, in what the new chat's automatic lookup brings back, and in the model's
+answer. `--opt whole=yes` gives the chat as one that was never summarised.
+
+| Ollama Chat, model | Chat | In the note | In the lookup | Either | Answered right |
+|---|---|---|---|---|---|
+| 41.1, gemma4:12b-it-qat | small, summarised | 0/24 | 17/24 | 17/24 | 15/24 |
+| 41.1, gemma4:12b-it-qat | small, never summarised | 17/24 | 17/24 | 23/24 | 17/24 |
+
+In 41.1 the note is written from the chat's summary and the messages after it, so a fact that is only in the
+summarised part reaches the new chat through the lookup alone. Result files are in `results/handoff/`.
+
 ## Run it
 
 Needs Python 3.11 or newer and nothing else for the chats, keyword search and the table. Plain retrieval and

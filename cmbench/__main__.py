@@ -1,10 +1,10 @@
-"""python -m cmbench generate | run | table | scan (contracts/cli.md). Exit codes: 0 done, 1 a finding or a failed
+"""python -m cmbench generate | run | handoff | table | scan (contracts/cli.md). Exit codes: 0 done, 1 a finding or a failed
 run, 2 bad arguments."""
 import argparse
 import os
 import sys
 
-from cmbench import SIZES, generate, run, scan, table
+from cmbench import SIZES, generate, handoff, run, scan, table
 from cmbench.chat import sha256
 
 
@@ -22,11 +22,15 @@ def _parser() -> argparse.ArgumentParser:
     r.add_argument("--adapter", required=True, help="a name in adapters/ or the path of an adapter file")
     r.add_argument("--size", required=True)
     r.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE")
+    h = sub.add_parser("handoff", help="Ollama Chat 41: does the chat survive Continue in a new chat?")
+    h.add_argument("--size", default="small")
+    h.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
+                   help="app=<checkout> model=<name> [answers=no] [whole=yes]")
     sub.add_parser("table", help="write RESULTS.md from the result files")
     s = sub.add_parser("scan", help="privacy scan of the repository or a path")
     s.add_argument("path", nargs="?")
     s.add_argument("--words", help="file of private words (default: CMBENCH_PRIVATE_WORDS)")
-    for command in (g, r, sub.choices["table"], s):
+    for command in (g, r, h, sub.choices["table"], s):
         command.add_argument("--root", default=run.ROOT, help=argparse.SUPPRESS)
     return p
 
@@ -63,6 +67,21 @@ def main(argv: list[str] | None = None) -> int:
             import json
             with open(path, encoding="utf-8") as f:
                 print(run.summary_line(json.load(f)))
+            print(path)
+            return 0
+        if args.command == "handoff":
+            if args.size not in SIZES:
+                raise ValueError(f"sizes are {', '.join(SIZES)}")
+            if any("=" not in o for o in args.opt):
+                raise ValueError("options are KEY=VALUE")
+            try:
+                path = handoff.run(args.size, dict(o.split("=", 1) for o in args.opt), args.root)
+            except (RuntimeError, OSError) as e:
+                print(f"failed: {e}", file=sys.stderr)
+                return 1
+            import json
+            with open(path, encoding="utf-8") as f:
+                print(handoff.summary_line(json.load(f)))
             print(path)
             return 0
         if args.command == "table":

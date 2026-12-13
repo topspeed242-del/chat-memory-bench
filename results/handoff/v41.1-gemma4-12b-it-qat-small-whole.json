@@ -1,0 +1,240 @@
+{
+ "questions": [
+  {
+   "id": "port",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "يعمل خادم الـ vault على العنوان المضيف (host) التالي: **vault.harbor-lane.example**، ويستمع على المنفذ (port): **7443**."
+  },
+  {
+   "id": "serial",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "الرقم التسلسلي للجهاز اللوحي المتصل هو ZX9K4QW2LM."
+  },
+  {
+   "id": "error",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "فشل عمل الـ snapshot بسبب تجاوز حصة القرص (disk quota exceeded) على القرص (volume) المسمى **vol-arch-03**، وذلك في تمام الساعة **03:42:17** بتاريخ **2026-12-09**."
+  },
+  {
+   "id": "days",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "لقد طلبت الاحتفاظ بنسخ احتياطية (snapshots) لمدة 21 يوماً، وليس 7 أيام."
+  },
+  {
+   "id": "supplier",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "اسم المورد الجديد هو \"مؤسسة الواحة\"، ورقم الطلب هو 58210."
+  },
+  {
+   "id": "version",
+   "kind": "paraphrase",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "أحدث إصدار مستقر (stable) لبرنامج vault هو الإصدار 7.3.2، والذي صدر بتاريخ 2026-11-20."
+  },
+  {
+   "id": "sales",
+   "kind": "table",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "بلغ إجمالي مبيعات الربع الثاني 63,480.25 درهم إماراتي، وذلك من خلال 1,377 طلباً."
+  },
+  {
+   "id": "subnet",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "تسمح قاعدة جدار الحماية الخاصة بخادم الـ vault (والتي تحمل اسم Vault-TLS) بالوصول من العناوين التالية:\n\n172.18.0.0/16"
+  },
+  {
+   "id": "disk",
+   "kind": "table",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "المساحة المتبقية في القرص E هي 318.6 جيجابايت."
+  },
+  {
+   "id": "admin",
+   "kind": "long_file",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "بناءً على المعلومات المتوفرة في ملف الإعدادات `vault.ini` الذي تم استعراضه، فإن حساب المسؤول (Admin) الخاص بخادم الأرشيف هو:\n\n**svc_heron**"
+  },
+  {
+   "id": "upload",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "بناءً على ملف الإعدادات `vault.ini` الذي تم استعراضه، فإن أكبر حجم ملف يمكن لشخص ما رفعه إلى خادم الأرشيف (vault server) هو **480 ميجابايت** (المحدد في الإعداد كـ `max_upload_mb = 480`)."
+  },
+  {
+   "id": "quota11",
+   "kind": "long_file",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "بناءً على المعلومات المتوفرة، تم تحديد حصص التخزين (Quotas) للأقسام من 00 إلى 20، وهي تتراوح ما بين 40 جيجابايت و90 جيجابايت. ومع ذلك، لم يتم تحديد القيمة الدقيقة المخصصة للقسم 11 بشكل منفصل في البيانات المقدمة."
+  },
+  {
+   "id": "ar_port",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "يعمل خادم الأرشيف على المنفذ 7443."
+  },
+  {
+   "id": "ar_error",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "فشلت مهمة النسخ الاحتياطي (Snapshot job) بتاريخ 2026-12-09 بسبب تجاوز حصة القرص (disk quota exceeded) على وحدة التخزين vol-arch-03."
+  },
+  {
+   "id": "vague",
+   "kind": "vague",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "المشكلة التي ظهرت في السجل (Log) هي فشل في مهمة النسخ الاحتياطي (Snapshot job failed).\n\n**تفاصيل المشكلة:**\n*   **التاريخ والوقت:** 2026-12-09 الساعة 03:42:17.\n*   **سبب الخطأ:** تجاوز حصة القرص المتاحة (disk quota exceeded) على وحدة التخزين `vol-arch-03`.\n*   **البيانات المذكورة:** تم استخدام 1,021 جيجابايت من أصل 1,020 جيجابايت متاحة."
+  },
+  {
+   "id": "tls",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "نعم، التشفير (TLS) مفعل في إعدادات خادم الأرشيف (vault.harbor-lane.example)، حيث تم ضبطه على \"on\" في ملف الإعدادات."
+  },
+  {
+   "id": "full",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "كان حجم الأرشيف المستخدم في وحدة التخزين (vol-arch-03) هو 1,021 جيجابايت من إجمالي 1,020 جيجابايت عند فشل وظيفة اللقطة (snapshot job)."
+  },
+  {
+   "id": "same",
+   "kind": "several",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "نعم، قاعدة جدار الحماية (Firewall rule) الخاصة بخادم الأرشيف تستخدم نفس المنفذ (Port) المحدد في الإعدادات.\n\nإليك التفاصيل:\n*   **في ملف الإعدادات (vault.ini):** المنفذ المحدد هو **7443**.\n*   **في قواعد جدار الحماية:** قاعدة **Vault-TLS** تسمح بالدخول عبر البروتوكول **TCP** والمنفذ **7443**."
+  },
+  {
+   "id": "typo",
+   "kind": "typo",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "اسم المضيف (Hostname) الخاص بخادم الأرشيف هو:\nvault.harbor-lane.example"
+  },
+  {
+   "id": "short",
+   "kind": "one_word",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "المنفذ (Port) هو 7443."
+  },
+  {
+   "id": "rule",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "قاعدة جدار الحماية التي تسمح لخادم الأرشيف (Vault Server) بالمرور هي:\n\n**Vault-TLS**\n\n**تفاصيل القاعدة:**\n*   **الاتجاه:** الوارد (Inbound)\n*   **الإجراء:** سماح (Allow)\n*   **البروتوكول:** TCP\n*   **المنفذ المحلي:** 7443\n*   **العنوان البعيد:** 172.18.0.0/16"
+  },
+  {
+   "id": "archive",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "حجم المجلد archive27 هو 33 جيجابايت (33 GB)."
+  },
+  {
+   "id": "continue",
+   "kind": "go_on",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": false,
+   "answer": "إليك مسودة مذكرة التسليم الخاصة بخادم أرشيف الخزنة (Vault Archive Server) بناءً على البيانات والقرارات التي تم حصرها:\n\n***\n\n**مذكرة تسليم: إعداد خادم أرشيف الخزنة (Vault Archive Server)**\n\n**معلومات الخادم الأساسية:**\n*   **اسم الخادم:** vault.harbor-lane.example\n*   **المنفذ (Port):** 7443 (مع تفعيل بروتوكول TLS)\n*   **مدة الجلسة:** 45 دقيقة\n*   **مسؤول النظام:** svc_heron\n*   **إصدار البرنامج المستهدف:** 7.3.2 (مستقر)\n\n**هيكلية المسارات والأقسام:**\n*   **المسارات الرئيسية:**\n    *   الأرشيف: E:\\archive (المساحة المتاحة حالياً: 318.6 جيجابايت)\n    *   السجلات: E:\\logs\n    *   اللقطات (Snapsho"
+  },
+  {
+   "id": "next",
+   "kind": "go_on",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": false,
+   "answer": "بناءً على ما تم إنجازه، الخطوة التالية هي كتابة **مذكرة التسليم (Handover Note)** لإعداد خادم أرشيف القبو (Vault Archive Server).\n\nإليك مسودة المذكرة باللغة العربية وبنبرة مهنية:\n\n***\n\n### **مذكرة تسليم: إعداد خادم أرشيف القبو (Vault Archive Server)**\n\n**معلومات الخادم الأساسية:**\n*   **اسم الخادم:** vault.harbor-lane.example\n*   **المنفذ (Port):** 7443 (مع تفعيل بروتوكول TLS)\n*   **مدة الجلسة:** 45 دقيقة\n*   **مسؤول النظام:** svc_heron\n*   **إصدار البرنامج:** 7.3.2 (مستقر)\n\n**هيكلية المسارات والأقراص:**\n*   **المسارات الرئيسية:**\n    *   الأرشيف: `E:\\archive` (المساحة المتاحة حالياً: 318.6 جي"
+  }
+ ],
+ "total": {
+  "in_note": 17,
+  "in_lookup": 17,
+  "either": 23,
+  "answered": 17,
+  "of": 24
+ },
+ "bench_version": "1.0",
+ "test": "handoff",
+ "app_version": "41.1",
+ "model": "gemma4:12b-it-qat",
+ "size": "small",
+ "whole": true,
+ "chat_sha256": "53581efa308cd08a67d071955c7c49682fe3ab6dfd1cdcc347dc8eccd7584dee",
+ "note": "Goal: Write a handover note for the vault archive server setup.\nFacts and decisions:\n- Server: vault.harbor-lane.example (Port 7443, TLS on, session 45 mins).\n- Admin: svc_heron.\n- Paths: Root E:\\archive, Logs E:\\logs, Snapshots E:\\snapshots.\n- Quotas: Set for departments 00-20 (ranging from 40GB to 90GB).\n- Shares: Configured for groups dept00-dept13 (read-write).\n- Hardware/Status: Tablet ZX9K4QW2LM (gts11) is connected.\n- Software: Version 7.3.2 (stable) is the target.\n- Sales Data: Q2 total is 63,480.25 AED (1,377 orders).\n- Firewall: Vault-TLS rule allows inbound TCP 7443 from 172.18.0.0/16.\n- Disk Space: E:\\Archive has 318.6 GB free.\n- Archive Folders: 33 folders listed (archive01-archive33).\n- Services: vault-api, vault-index, vault-snapshot, vault-sync, vault-web, vault-audit are all Running/Automatic.\n- Recent Events: Snapshot job failed on 2026-12-09 due to disk quota exceeded on vol-arch-03.\n- New Entry: Supplier \"مؤسسة الواحة\", Order #58210.\nDone so far:\n- Read vault.ini settings.\n- Checked attached devices.\n- Read vault logs (noted syncs and a snapshot error).\n- Recorded new supplier and order number.\n- Identified stable software version (7.3.2).\n- Calculated Q2 sales from sales.csv.\n- Verified firewall rules.\n- Checked disk space.\n- Listed archive folders.\n- Verified all vault services are running.\nWhere it stopped:\n- The assistant was about to write the handover note.\nNext step:\n- Write the handover note.\nHow the user wants answers:\n- Language: Arabic (based on the last interaction).\n- Tone: Professional.",
+ "note_chars": 1545,
+ "carry_on": false,
+ "note_seconds": 8.8,
+ "answer_seconds": 34.5,
+ "when": "2026-12-13 21:00"
+}

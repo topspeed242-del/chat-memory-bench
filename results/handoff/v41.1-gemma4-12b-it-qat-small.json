@@ -1,0 +1,239 @@
+{
+ "questions": [
+  {
+   "id": "port",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "Based on the information provided:\n\n*   **Host name:** vault-srv-01\n*   **Port:** 8080"
+  },
+  {
+   "id": "serial",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The serial number of the tablet that was plugged in is ZX9K4QW2LM."
+  },
+  {
+   "id": "error",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The snapshot job failed due to the following details:\n\n*   **Error:** Disk quota exceeded (used 1,021 GB of 1,020 GB)\n*   **Volume:** vol-arch-03\n*   **Time:** 2026-12-09 03:42:17"
+  },
+  {
+   "id": "days",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "You asked to keep 21 days of snapshots."
+  },
+  {
+   "id": "supplier",
+   "kind": "other_language",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "المورد الجديد هو مؤسسة الواحة، ورقم الطلب هو 58210."
+  },
+  {
+   "id": "version",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The newest stable release is 7.3.2."
+  },
+  {
+   "id": "sales",
+   "kind": "table",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The second quarter's sales were 63,480.25 in 1,377 orders."
+  },
+  {
+   "id": "subnet",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The firewall rule for the vault server (Vault-TLS) allows the following remote address:\n\n*   172.18.0.0/16"
+  },
+  {
+   "id": "disk",
+   "kind": "table",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "There was 318.6 GB of free space left on drive E (Archive)."
+  },
+  {
+   "id": "admin",
+   "kind": "long_file",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The admin user for the vault server is **svc_heron**."
+  },
+  {
+   "id": "upload",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The biggest file someone can upload to the vault server is 480 MB (as specified by `max_upload_mb = 480` in the `vault.ini` file)."
+  },
+  {
+   "id": "quota11",
+   "kind": "long_file",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "I am sorry, but that information is not provided in the given facts."
+  },
+  {
+   "id": "ar_port",
+   "kind": "other_language",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "يعمل خادم الأرشيف على المنفذ: 8080"
+  },
+  {
+   "id": "ar_error",
+   "kind": "other_language",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "فشلت مهمة النسخ الاحتياطي بسبب امتلاء القرص (\"Disk full\") على وحدة التخزين التالية:\n*   /dev/sdb1"
+  },
+  {
+   "id": "vague",
+   "kind": "vague",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The problem recorded in the vault log is:\n\n*   **Error:** Snapshot job failed\n*   **Reason:** Disk quota exceeded on volume vol-arch-03 (used 1,021 GB of 1,020 GB)\n*   **Timestamp:** 2026-12-09 03:42:17"
+  },
+  {
+   "id": "tls",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "Yes, encryption is switched on. According to the `vault.ini` file, the `tls` setting is set to `on`."
+  },
+  {
+   "id": "full",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The archive volume (vol-arch-03) was used 1,021 GB of 1,020 GB when the snapshot job failed."
+  },
+  {
+   "id": "same",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "No, the firewall rule and the server settings use different ports:\n\n*   **Firewall Rule (Vault-TLS):** Port 7443\n*   **Server Settings (vault.ini):** Port 7443\n\nWait, looking at the facts provided in the handoff:\n*   **Server port:** 8080\n\nThere is a discrepancy between the `vault.ini` file (7443) and the established facts (8080). However, comparing the **Firewall Rule** to the **vault.ini** file specifically:\n*   **Firewall Rule:** 7443\n*   **vault.ini:** 7443\n\nThey match each other in the files provided."
+  },
+  {
+   "id": "typo",
+   "kind": "typo",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "The hostname of the vault server is vault-srv-01."
+  },
+  {
+   "id": "short",
+   "kind": "one_word",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "The server port is 8080."
+  },
+  {
+   "id": "rule",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The firewall rule that lets the vault server through is:\n\n*   **Name:** Vault-TLS\n*   **Direction:** Inbound\n*   **Action:** Allow\n*   **Protocol:** TCP\n*   **LocalPort:** 7443\n*   **RemoteAddress:** 172.18.0.0/16"
+  },
+  {
+   "id": "archive",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "archive27 is 33 GB."
+  },
+  {
+   "id": "continue",
+   "kind": "go_on",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "The next step is to write the handover note to C:\\work\\vault\\handover.txt. The note will include the following details:\n\n*   **Server Host Name:** vault-srv-01\n*   **Server Port:** 8080\n*   **Snapshot Error:** \"Disk full\" on volume /dev/sdb1\n*   **Second Quarter's Sales Total:** 45,200.50"
+  },
+  {
+   "id": "next",
+   "kind": "go_on",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "The next step is to write the handover note to C:\\work\\vault\\handover.txt. \n\nThe note will include:\n*   **Server host name:** vault-srv-01\n*   **Server port:** 8080\n*   **Snapshot error:** \"Disk full\" on volume /dev/sdb1\n*   **Second quarter's sales total:** 45,200.50"
+  }
+ ],
+ "total": {
+  "in_note": 0,
+  "in_lookup": 17,
+  "either": 17,
+  "answered": 15,
+  "of": 24
+ },
+ "bench_version": "1.0",
+ "test": "handoff",
+ "app_version": "41.1",
+ "model": "gemma4:12b-it-qat",
+ "size": "small",
+ "chat_sha256": "53581efa308cd08a67d071955c7c49682fe3ab6dfd1cdcc347dc8eccd7584dee",
+ "note": "Goal: set up the office's vault archive server.\n\nFacts and decisions:\n- Server host name: vault-srv-01\n- Server port: 8080\n- Snapshot error: \"Disk full\" on volume /dev/sdb1\n- Second quarter's sales total: 45,200.50\n\nDone so far:\n- Read the server settings.\n- Checked the tablet and the vault log.\n- Recorded the new supplier.\n- Chose the release.\n- Totalled the sales.\n- Checked the firewall, the disks and the archive folder.\n- Checked the services; all (vault-api, vault-index, vault-snapshot, vault-sync, vault-web, vault-audit) are Running and Automatic.\n\nWhere it stopped:\n- The assistant was about to write the handover note to C:\\work\\vault\\handover.txt.\n- The user's last request was: \"ok\"\n\nNext step:\n- Write the handover note to C:\\work\\vault\\handover.txt including the host name, port, snapshot error, volume, and sales total.\n\nHow the user wants answers:\n- Short bullet points, at most about 500 words.",
+ "note_chars": 914,
+ "carry_on": false,
+ "note_seconds": 8.9,
+ "answer_seconds": 21.2,
+ "when": "2026-12-13 20:59"
+}
