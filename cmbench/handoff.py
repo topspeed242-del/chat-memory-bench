@@ -53,6 +53,16 @@ def score(questions: list[dict], note: str, lookup, ask=None) -> dict:
     return {"questions": rows, "total": total}
 
 
+_NAME = re.compile(r"[A-Za-z0-9_-]+(?:[._:\\/]+[A-Za-z0-9_-]+)+|[A-Za-z]+\d[A-Za-z0-9]*|\d{3,}")
+
+
+def names(line: str) -> list[str]:
+    """What a line names, found by the bench itself (not the app's own rule, so the check is not the app grading
+    itself): settings and file names, paths, hosts, words with digits in them (archive40), numbers of three digits
+    or more."""
+    return _NAME.findall(line)
+
+
 def left_out_check(left: list[str], note: str, names) -> dict:
     """Ollama Chat 42 lists the lines its note left out (each names something the note does not have). A listed
     line whose names are all in the note after all is listed wrongly: there must be none (spec 042, SC-1).
@@ -151,8 +161,8 @@ def run(size: str, options: dict, root: str) -> str:
         "whole": whole,
         "chat_sha256": sha256(chat), "note": handoff["text"], "note_chars": len(handoff["text"]),
         "carry_on": made["carry_on"], "note_seconds": note_seconds, "answer_seconds": round(time.time() - began, 1),
-        "left_out": (left_out_check(handoff.get("left_out") or [], handoff["text"], app.cm.names)
-                     if hasattr(app.cm, "names") else None),
+        "left_out": (left_out_check(handoff.get("left_out") or [], handoff["text"], names)
+                     if "left_out" in handoff else None),
         "when": datetime.datetime.now().strftime("%Y-%m-%d %H:%M")})
     folder = os.path.join(root, "results", "handoff")
     os.makedirs(folder, exist_ok=True)

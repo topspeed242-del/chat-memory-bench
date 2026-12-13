@@ -67,12 +67,12 @@ answer. `--opt whole=yes` gives the chat as one that was never summarised.
 | 41.2, gemma4:12b-it-qat | small, summarised | 13/24 | 17/24 | 23/24 | 21/24 | 11 s |
 | 41.2, gemma4:12b-it-qat | large, summarised | 12/24 | 16/24 | 22/24 | 19/24 | 6 s |
 | 41.2, gemma4:12b-it-qat | extra large, summarised | 14/24 | 16/24 | 22/24 | 18/24 | 8 s |
-| 42, gemma4:12b-it-qat | small, summarised | 13/24 | 17/24 | 23/24 | 23/24 | 11 s |
-| 42, gemma4:12b-it-qat | large, summarised | 11/24 | 16/24 | 22/24 | 19/24 | 6 s |
-| 42, qwen4-slim-160 | small, summarised | 21/24 | 17/24 | 23/24 | 21/24 | 27 s |
-| 42, qwen4-slim-160 | large, summarised | 17/24 | 16/24 | 22/24 | 21/24 | 16 s |
-| 42, bonsai-2:27b | small, summarised | 21/24 | 17/24 | 23/24 | 20/24 | 20 s |
-| 42, bonsai-2:27b | large, summarised | 17/24 | 16/24 | 22/24 | 19/24 | 11 s |
+| 42, gemma4:12b-it-qat | small, summarised | 13/24 | 17/24 | 23/24 | 19/24 | 8 s |
+| 42, gemma4:12b-it-qat | large, summarised | 15/24 | 16/24 | 22/24 | 20/24 | 8 s |
+| 42, qwen4-slim-160 | small, summarised | 19/24 | 17/24 | 23/24 | 23/24 | 25 s |
+| 42, qwen4-slim-160 | large, summarised | 20/24 | 16/24 | 22/24 | 20/24 | 17 s |
+| 42, bonsai-2:27b | small, summarised | 18/24 | 17/24 | 23/24 | 23/24 | 18 s |
+| 42, bonsai-2:27b | large, summarised | 17/24 | 16/24 | 22/24 | 20/24 | 14 s |
 
 In 41.1 the note is written from the chat's summary and the messages after it, so a fact that is only in the
 summarised part reaches the new chat through the lookup alone. The bench's summaries hold no facts on purpose,
@@ -82,10 +82,12 @@ the same request. Result files are in `results/handoff/`.
 
 Ollama Chat 42 lets one model write every note (Settings, "Model that writes handoff notes"). The rows for 42 are
 one run per model, each writing the note and answering; "Note written in" includes loading the model. Each note
-also lists the lines it left out (lines that name something the note does not have): 40 for every run here, and
-none of them wrongly, that is with all its names in the note after all. qwen4-slim-160 and gemma4:12b-it-qat
-answer the same number right over both chats (42 of 48); qwen4-slim-160's notes hold more of the answers (38 to
-24), so it is the note model on the PC these runs come from.
+also lists the lines it left out (lines that name something the note does not have): 40 in every run, none of
+them wrongly, that is with every name in the line in the note after all. The bench finds the names itself; it
+found that 42 before release kept a sentence's full stop on a name ("backup.ini.") and so listed lines the
+note had. Over both chats qwen4-slim-160 and bonsai-2:27b answer the most right (43 of 48) and qwen4-slim-160's
+notes hold the most answers (39), so it is the note model on the PC these runs come from. An earlier run of the
+same three models ranked it first too.
 
 ## Run it
 

@@ -47,6 +47,15 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(handoff.left_out_check(left, note, names), {"listed": 3, "wrong": 1})
         self.assertEqual(handoff.left_out_check([], note, names), {"listed": 0, "wrong": 0})
 
+    def test_the_bench_finds_names_on_its_own(self):
+        self.assertEqual(handoff.names("Set: level = 6 in backup.ini. Anything else?"), ["backup.ini"])
+        self.assertEqual(handoff.names("Set: backup_disk = D:\\vault, then port 7443."),
+                         ["backup_disk", "D:\\vault", "7443"])
+        self.assertEqual(handoff.names("archive40/ 12 GB modified 2026-11-13"), ["archive40", "2026"])
+        note = "Set level = 6 in backup.ini; the disk is D:\\vault."
+        self.assertEqual(handoff.left_out_check(["Set: level = 6 in backup.ini.", "Mail goes to mail.ini."], note,
+                                                handoff.names), {"listed": 2, "wrong": 1})
+
     def test_the_command_needs_a_model_and_an_app(self):
         with redirect_stderr(io.StringIO()) as err:
             self.assertEqual(main(["handoff", "--opt", "app=nowhere"]), 2)
