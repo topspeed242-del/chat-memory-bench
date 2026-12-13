@@ -50,7 +50,7 @@ Plain retrieval finds most answers in the small chat and few once other work wit
 The full table, per kind of question and with the machine, is in [RESULTS.md](RESULTS.md). Every result file,
 misses included, is in `results/1.0/`.
 
-## The handoff test (Ollama Chat 41)
+## The handoff test (Ollama Chat 41 and 42)
 
 Ollama Chat 41 can continue a long chat in a new one: a model on this PC writes a handoff note, and the new chat's
 memory still looks in the old chat. `python -m cmbench handoff --opt app=<checkout> --opt model=<name>` gives the
@@ -67,12 +67,25 @@ answer. `--opt whole=yes` gives the chat as one that was never summarised.
 | 41.2, gemma4:12b-it-qat | small, summarised | 13/24 | 17/24 | 23/24 | 21/24 | 11 s |
 | 41.2, gemma4:12b-it-qat | large, summarised | 12/24 | 16/24 | 22/24 | 19/24 | 6 s |
 | 41.2, gemma4:12b-it-qat | extra large, summarised | 14/24 | 16/24 | 22/24 | 18/24 | 8 s |
+| 42, gemma4:12b-it-qat | small, summarised | 13/24 | 17/24 | 23/24 | 23/24 | 11 s |
+| 42, gemma4:12b-it-qat | large, summarised | 11/24 | 16/24 | 22/24 | 19/24 | 6 s |
+| 42, qwen4-slim-160 | small, summarised | 21/24 | 17/24 | 23/24 | 21/24 | 27 s |
+| 42, qwen4-slim-160 | large, summarised | 17/24 | 16/24 | 22/24 | 21/24 | 16 s |
+| 42, bonsai-2:27b | small, summarised | 21/24 | 17/24 | 23/24 | 20/24 | 20 s |
+| 42, bonsai-2:27b | large, summarised | 17/24 | 16/24 | 22/24 | 19/24 | 11 s |
 
 In 41.1 the note is written from the chat's summary and the messages after it, so a fact that is only in the
 summarised part reaches the new chat through the lookup alone. The bench's summaries hold no facts on purpose,
 so this is the worst case. In 41.2 the writer also gets the user's own messages and the lines that name
 something (paths, hosts, numbers, settings) of the summarised part, newest first, at most 12,000 characters, in
 the same request. Result files are in `results/handoff/`.
+
+Ollama Chat 42 lets one model write every note (Settings, "Model that writes handoff notes"). The rows for 42 are
+one run per model, each writing the note and answering; "Note written in" includes loading the model. Each note
+also lists the lines it left out (lines that name something the note does not have): 40 for every run here, and
+none of them wrongly, that is with all its names in the note after all. qwen4-slim-160 and gemma4:12b-it-qat
+answer the same number right over both chats (42 of 48); qwen4-slim-160's notes hold more of the answers (38 to
+24), so it is the note model on the PC these runs come from.
 
 ## Run it
 

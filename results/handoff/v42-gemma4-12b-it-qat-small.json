@@ -1,0 +1,244 @@
+{
+ "questions": [
+  {
+   "id": "port",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "- Host name: vault.harbor-lane.example\n- Port: 7443"
+  },
+  {
+   "id": "serial",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The serial number of the tablet that was plugged in is ZX9K4QW2LM."
+  },
+  {
+   "id": "error",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "Based on the vault log:\n\n*   **Error:** Disk quota exceeded\n*   **Volume:** vol-arch-03 (used 1,021 GB of 1,020 GB)\n*   **Time:** 2026-12-09 03:42:17"
+  },
+  {
+   "id": "days",
+   "kind": "paraphrase",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "You asked to keep 21 days of snapshots."
+  },
+  {
+   "id": "supplier",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "- New supplier: مؤسسة الواحة\n- Order number: 58210"
+  },
+  {
+   "id": "version",
+   "kind": "paraphrase",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The newest stable release is 7.3.2."
+  },
+  {
+   "id": "sales",
+   "kind": "table",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "- Second quarter's sales total: 63,480.25\n- Number of orders: 1,377"
+  },
+  {
+   "id": "subnet",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The firewall rule for the vault server (Vault-TLS) allows the following remote address:\n\n*   172.18.0.0/16"
+  },
+  {
+   "id": "disk",
+   "kind": "table",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "* Drive E (Archive) free space: 318.6 GB"
+  },
+  {
+   "id": "admin",
+   "kind": "long_file",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The admin user for the vault server is **svc_heron**."
+  },
+  {
+   "id": "upload",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "Based on the `vault.ini` file provided:\n\n*   The maximum upload size is **480 MB** (defined by `max_upload_mb = 480`)."
+  },
+  {
+   "id": "quota11",
+   "kind": "long_file",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "I am sorry, but the provided information does not state how much space department 11 is allowed."
+  },
+  {
+   "id": "ar_port",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "The archive server operates on port: 7443."
+  },
+  {
+   "id": "ar_error",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "The backup task failed because the disk quota was exceeded.\n\n*   **Storage Volume:** vol-arch-03\n*   **Details:** Used 1,021 GB of 1,020 GB."
+  },
+  {
+   "id": "vague",
+   "kind": "vague",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The problem identified in the vault log is:\n\n*   **Error:** Snapshot job failed.\n*   **Reason:** Disk quota exceeded on volume vol-arch-03.\n*   **Details:** Used 1,021 GB of 1,020 GB."
+  },
+  {
+   "id": "tls",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "Yes, encryption is switched on. The `vault.ini` file shows `tls = on` under the `[server]` section."
+  },
+  {
+   "id": "full",
+   "kind": "several",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "* The archive volume (vol-arch-03) was used 1,021 GB of 1,020 GB."
+  },
+  {
+   "id": "same",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "Yes, the firewall rule and the server settings use the same port:\n\n*   **Vault-TLS Firewall Rule:** Port 7443\n*   **vault.ini Settings:** Port 7443"
+  },
+  {
+   "id": "typo",
+   "kind": "typo",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "The hostname of the vault server is vault.harbor-lane.example."
+  },
+  {
+   "id": "short",
+   "kind": "one_word",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "* Server port: 7443"
+  },
+  {
+   "id": "rule",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The firewall rule that lets the vault server through is:\n\n*   **Name:** Vault-TLS\n*   **Direction:** Inbound\n*   **Action:** Allow\n*   **Protocol:** TCP\n*   **LocalPort:** 7443\n*   **RemoteAddress:** 172.18.0.0/16"
+  },
+  {
+   "id": "archive",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "* archive27 is 33 GB."
+  },
+  {
+   "id": "continue",
+   "kind": "go_on",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "The next step is to write the handover note to `C:\\work\\vault\\handover.txt`.\n\nThe note will include:\n*   **Host name:** vault.harbor-lane.example\n*   **Port:** 7443\n*   **Snapshot error:** disk quota exceeded on volume vol-arch-03 (used 1,021 GB of 1,020 GB)\n*   **Q2 sales total:** 63,480.25"
+  },
+  {
+   "id": "next",
+   "kind": "go_on",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "The next step is to:\n\n*   Write the handover note to `C:\\work\\vault\\handover.txt`.\n*   Include the following details in the note:\n    *   Host name: vault.harbor-lane.example\n    *   Port: 7443\n    *   Snapshot error: disk quota exceeded on volume vol-arch-03 (used 1,021 GB of 1,020 GB)\n    *   Second quarter's sales total: 63,480.25"
+  }
+ ],
+ "total": {
+  "in_note": 13,
+  "in_lookup": 17,
+  "either": 23,
+  "answered": 23,
+  "of": 24
+ },
+ "bench_version": "1.0",
+ "test": "handoff",
+ "app_version": "42",
+ "model": "gemma4:12b-it-qat",
+ "size": "small",
+ "whole": false,
+ "chat_sha256": "53581efa308cd08a67d071955c7c49682fe3ab6dfd1cdcc347dc8eccd7584dee",
+ "note": "Goal: set up the office's vault archive server.\nFacts and decisions:\n- Server host name: vault.harbor-lane.example\n- Server port: 7443\n- Snapshot error: disk quota exceeded on volume vol-arch-03 (used 1,021 GB of 1,020 GB)\n- Second quarter's sales total: 63,480.25\n- New supplier: مؤسسة الواحة (Order number: 58210)\n- Vault software version: 7.3.2 (stable)\n- Snapshot retention: 21 days\n- Tablet connected: ZX9K4QW2LM (product:gts11, model:SM_X920)\n- Vault services: vault-api, vault-index, vault-snapshot, vault-sync, vault-web, vault-audit (all Running/Automatic)\nDone so far:\n- Read server settings from C:\\work\\vault\\vault.ini.\n- Checked tablet connection and vault log.\n- Recorded new supplier and order number.\n- Identified stable software release (7.3.2).\n- Totaled second quarter sales from C:\\work\\vault\\sales.csv.\n- Checked firewall rules and disk free space.\n- Listed archive folder contents.\n- Verified all vault services are running.\nWhere it stopped:\n- The assistant confirmed it is about to write the handover note to C:\\work\\vault\\handover.txt.\nNext step:\n- Write the handover note to C:\\work\\vault\\handover.txt containing the host name, port, snapshot error, and Q2 sales total.\n- User's last request: ok\nHow the user wants answers:\n- Language: English (with some Arabic used in the conversation).\n- Tone: Professional/Direct.\n- Format: Short bullet points.",
+ "note_chars": 1374,
+ "carry_on": false,
+ "note_seconds": 10.8,
+ "answer_seconds": 20.0,
+ "left_out": {
+  "listed": 40,
+  "wrong": 0
+ },
+ "when": "2026-12-14 02:17"
+}

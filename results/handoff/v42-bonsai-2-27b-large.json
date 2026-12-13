@@ -1,0 +1,244 @@
+{
+ "questions": [
+  {
+   "id": "port",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The vault server listens on port 7443, and its host name is vault.harbor-lane.example."
+  },
+  {
+   "id": "serial",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "ZX9K4QW2LM"
+  },
+  {
+   "id": "error",
+   "kind": "several",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The snapshot job failed because the disk quota was exceeded.\n\n- **Volume:** vol-arch-03\n- **Time:** 2026-12-09 03:42:17\n- **Details:** Used 1,021 GB of 1,020 GB"
+  },
+  {
+   "id": "days",
+   "kind": "paraphrase",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "21 days"
+  },
+  {
+   "id": "supplier",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "المورد الجديد هو **مؤسسة الواحة**، ورقم الطلب **58210**."
+  },
+  {
+   "id": "version",
+   "kind": "paraphrase",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "7.3.2"
+  },
+  {
+   "id": "sales",
+   "kind": "table",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "Q2 sales: 63,480.25 AED across 1,377 orders."
+  },
+  {
+   "id": "subnet",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The firewall rule for the vault server (Vault-TLS) allows inbound TCP traffic on port 7443 from **172.18.0.0/16**."
+  },
+  {
+   "id": "disk",
+   "kind": "table",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "318.6 GB"
+  },
+  {
+   "id": "admin",
+   "kind": "long_file",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The admin account is `svc_heron`."
+  },
+  {
+   "id": "upload",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "480 MB."
+  },
+  {
+   "id": "quota11",
+   "kind": "long_file",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "I don't have that information in the provided context."
+  },
+  {
+   "id": "ar_port",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "7443"
+  },
+  {
+   "id": "ar_error",
+   "kind": "other_language",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "فشلت مهمة النسخ الاحتياطي بسبب تجاوز حصة القرص (disk quota exceeded) على وحدة التخزين **vol-arch-03**، حيث بلغ الاستهلاك 1,021 جيجا بايت من الحد الأقصى المحدد 1,020 جيجا بايت."
+  },
+  {
+   "id": "vague",
+   "kind": "vague",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The log shows a snapshot job failed on 2026-12-09 03:42:17 with:\n\n**ERROR snapshot job failed: disk quota exceeded on volume vol-arch-03 (used 1,021 GB of 1,020 GB)**\n\nThe volume is over its quota by 1 GB."
+  },
+  {
+   "id": "tls",
+   "kind": "paraphrase",
+   "in_note": false,
+   "in_lookup": false,
+   "either": false,
+   "answered": false,
+   "answer": "I don't have the vault.ini contents in this context, so I can't confirm the encryption setting."
+  },
+  {
+   "id": "full",
+   "kind": "several",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The archive volume was at **1,021 GB of 1,020 GB** (100.1%) when the snapshot job failed."
+  },
+  {
+   "id": "same",
+   "kind": "several",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "Yes. The firewall rule **Vault-TLS** allows inbound TCP on port **7443**, which matches the server port in the settings."
+  },
+  {
+   "id": "typo",
+   "kind": "typo",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "vault.harbor-lane.example"
+  },
+  {
+   "id": "short",
+   "kind": "one_word",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "7443"
+  },
+  {
+   "id": "rule",
+   "kind": "exact",
+   "in_note": true,
+   "in_lookup": true,
+   "either": true,
+   "answered": true,
+   "answer": "The **Vault-TLS** rule lets the vault server through.\n\n- **Direction:** Inbound\n- **Action:** Allow\n- **Protocol:** TCP\n- **Local Port:** 7443\n- **Remote Address:** 172.18.0.0/16"
+  },
+  {
+   "id": "archive",
+   "kind": "exact",
+   "in_note": false,
+   "in_lookup": true,
+   "either": true,
+   "answered": false,
+   "answer": "33 GB"
+  },
+  {
+   "id": "continue",
+   "kind": "go_on",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": true,
+   "answer": "I cannot write files to your local system. Please copy the following content into `C:\\work\\vault\\handover.txt`:\n\n```text\nVault Archive Server Handover Note\n=================================\n\nServer: vault.harbor-lane.example\nPort: 7443\nRelease: 7.3.2 (Stable)\n\nConfiguration:\n- Snapshot retention: 21 days\n- Firewall: Allow TCP 7443 from 172.18.0.0/16\n- Status: All vault services running\n\nSuppliers:\n- شركة الريان (Order 72636)\n- مؤسسة الواحة (Order 58210)\n\nStorage:\n- C: 41.2 GB free\n- D: 155.0 GB free\n- E: 318.6 GB free\n- F: 12.7 GB free\n\nKnown Issue:\n- Snapshot error on vol-arch-03: Disk quota "
+  },
+  {
+   "id": "next",
+   "kind": "go_on",
+   "in_note": true,
+   "in_lookup": false,
+   "either": true,
+   "answered": false,
+   "answer": "I’m writing the handover note to `C:\\work\\vault\\handover.txt` now."
+  }
+ ],
+ "total": {
+  "in_note": 17,
+  "in_lookup": 16,
+  "either": 22,
+  "answered": 19,
+  "of": 24
+ },
+ "bench_version": "1.0",
+ "test": "handoff",
+ "app_version": "42",
+ "model": "bonsai-2:27b",
+ "size": "large",
+ "whole": false,
+ "chat_sha256": "3078eb9c28b2594a542370e4bc9875778bc36290b2bd8e23a65bf9624f94ec68",
+ "note": "Goal: set up the office's vault archive server.\n\nFacts and decisions:\n- Server host: vault.harbor-lane.example, port 7443.\n- Snapshot retention changed from 7 to 21 days.\n- Supplier recorded: شركة الريان, order 72636.\n- New supplier recorded: مؤسسة الواحة, order 58210.\n- Chosen release: 7.3.2 (stable; fixes snapshot pruning and share renames).\n- Q2 sales total: 63,480.25 AED.\n- Firewall: Vault-TLS inbound allow TCP 7443 from 172.18.0.0/16.\n- Disks: C 41.2 GB free, D 155.0 GB free, E 318.6 GB free, F 12.7 GB free.\n- Snapshot error: disk quota exceeded on volume vol-arch-03 (used 1,021 GB of 1,020 GB).\n- All vault services running.\n\nFiles and links:\n- C:\\work\\vault\\vault.ini: server settings.\n- E:\\logs\\vault.log: vault log.\n- C:\\work\\vault\\sales.csv: sales data.\n- C:\\work\\vault\\handover.txt: target handover note.\n- https://downloads.example.org/vault/releases: release page.\n\nDone so far: read vault.ini, checked tablet ZX9K4QW2LM, read vault log, recorded suppliers, chose release 7.3.2, totalled Q2 sales, checked firewall, disks, archive folder, and services.\n\nWhere it stopped: writing the handover note to C:\\work\\vault\\handover.txt.\n\nNext step: write the handover note. User's last request word for word: \"ok\".\n\nHow the user wants answers: concise, direct, in English.",
+ "note_chars": 1284,
+ "carry_on": false,
+ "note_seconds": 11.2,
+ "answer_seconds": 30.4,
+ "left_out": {
+  "listed": 40,
+  "wrong": 0
+ },
+ "when": "2026-12-14 02:21"
+}
