@@ -58,13 +58,21 @@ app the small chat, has the app's own code write the note, and asks the 24 quest
 new chat. Each is checked in the note, in what the new chat's automatic lookup brings back, and in the model's
 answer. `--opt whole=yes` gives the chat as one that was never summarised.
 
-| Ollama Chat, model | Chat | In the note | In the lookup | Either | Answered right |
-|---|---|---|---|---|---|
-| 41.1, gemma4:12b-it-qat | small, summarised | 0/24 | 17/24 | 17/24 | 15/24 |
-| 41.1, gemma4:12b-it-qat | small, never summarised | 17/24 | 17/24 | 23/24 | 17/24 |
+| Ollama Chat, model | Chat | In the note | In the lookup | Either | Answered right | Note written in |
+|---|---|---|---|---|---|---|
+| 41.1, gemma4:12b-it-qat | small, summarised | 0/24 | 17/24 | 17/24 | 15/24 | 9 s |
+| 41.1, gemma4:12b-it-qat | large, summarised | 0/24 | 16/24 | 16/24 | 16/24 | 9 s |
+| 41.1, gemma4:12b-it-qat | extra large, summarised | 0/24 | 16/24 | 16/24 | 14/24 | 29 s |
+| 41.1, gemma4:12b-it-qat | small, never summarised | 17/24 | 17/24 | 23/24 | 17/24 | 9 s |
+| 41.2, gemma4:12b-it-qat | small, summarised | 13/24 | 17/24 | 23/24 | 21/24 | 11 s |
+| 41.2, gemma4:12b-it-qat | large, summarised | 12/24 | 16/24 | 22/24 | 19/24 | 6 s |
+| 41.2, gemma4:12b-it-qat | extra large, summarised | 14/24 | 16/24 | 22/24 | 18/24 | 8 s |
 
 In 41.1 the note is written from the chat's summary and the messages after it, so a fact that is only in the
-summarised part reaches the new chat through the lookup alone. Result files are in `results/handoff/`.
+summarised part reaches the new chat through the lookup alone. The bench's summaries hold no facts on purpose,
+so this is the worst case. In 41.2 the writer also gets the user's own messages and the lines that name
+something (paths, hosts, numbers, settings) of the summarised part, newest first, at most 12,000 characters, in
+the same request. Result files are in `results/handoff/`.
 
 ## Run it
 
